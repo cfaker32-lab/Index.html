@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Ganhe Primeiro</title>
+</head>
+<body style="text-align:center; font-family:Arial; margin-top:50px; background:#111; color:#fff;">
+
+<h1>🔥 Clique rápido!</h1>
+<button onclick="pegar()" id="btn" style="padding:15px 30px; font-size:18px; border:none; border-radius:10px; background:#00ff88;">PEGAR</button>
+
+<p id="msg" style="margin-top:20px; font-size:18px;"></p>
+
+<button id="copiarBtn" onclick="copiarCodigo()" style="display:none; padding:10px 20px; border:none; border-radius:8px; background:#00ff88; margin-top:10px;">
+COPIAR CÓDIGO
+</button>
+
+<script>
+let ativo = true; // MUDA PRA true quando tiver conta
+let pego = false;
+
+let codigo = "TUPA7391";
+let insta = "https://instagram.com/nouke360";
+
+function pegar() {
+
+  if (!ativo) {
+    document.getElementById("msg").innerText =
+      "⛔ Ainda não tem prêmio disponível, volta depois!";
+    return;
+  }
+
+  if (!pego) {
+    pego = true;
+
+    document.getElementById("msg").innerText =
+      "🎉 Você foi o primeiro!\n\n" +
+      "🔑 Código: " + codigo + "\n\n" +
+      "📋 Copie o código abaixo!";
+
+    document.getElementById("btn").disabled = true;
+
+    // mostra botão copiar
+    document.getElementById("copiarBtn").style.display = "inline-block";
+
+    // depois de 10 segundos vai pro Instagram
+    setTimeout(function() {
+      window.open(insta);
+    }, 10000);
+
+  } else {
+    document.getElementById("msg").innerText =
+      "😢 Não é seu dia, na próxima você ganha";
+  }
+}
+
+function copiarCodigo() {
+  navigator.clipboard.writeText(codigo);
+
+  document.getElementById("copiarBtn").innerText = "COPIADO!";
+}
+</script>
+
+</body>
+</html>
